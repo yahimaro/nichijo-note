@@ -50,17 +50,17 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   border-bottom: 1px solid var(--line);
 }
 .site-title {
-  font-family: "Space Grotesk", "Zen Kaku Gothic New", sans-serif;
-  font-size: 1.4rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
   margin: 0;
-  line-height: 1.4;
+  line-height: 1;
 }
 .site-title a { color: var(--ink); }
-.site-title a:hover { text-decoration: none; color: var(--accent); }
-/* ロゴ（案B）：daily は太字、notes は細字＋薄い色。太さの対比だけで見せる */
-.logo-notes { font-weight: 500; color: var(--ink-soft); }
+.site-title a:hover { text-decoration: none; }
+/* ロゴ（案B・Figma製のワードマーク画像）：daily は太字、notes は細字＋薄い色。太さの対比だけで見せる */
+.site-logo {
+  display: block;
+  height: 30px;
+  width: auto;
+}
 .site-tagline { color: var(--ink-soft); font-size: 0.9rem; margin: 4px 0 14px; line-height: 1.7; }
 
 .site-nav {
