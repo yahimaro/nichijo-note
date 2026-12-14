@@ -170,18 +170,29 @@ h3 { font-size: 1.08rem; margin: 26px 0 8px; }
 }
 .toc p { margin: 2px 0 0; font-size: 0.92rem; color: var(--ink-soft); line-height: 1.7; }
 
-/* 記事一覧：日記形式（日付＋見出し＋数行） */
-.entries { margin: 0 0 8px; }
-.entry { margin: 0 0 34px; }
-.entry:last-child { margin-bottom: 8px; }
-.entry-meta { margin: 0; line-height: 1.6; }
-.entry-date {
+/* 状態スタンプ：色つきの枠を少し傾けた、紙に押した印 */
+.stamp {
+  display: inline-block;
   font-family: "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN",
     "Hiragino Sans", "Yu Gothic", YuGothic, sans-serif;
-  color: var(--accent);
-  font-size: 0.95rem;
-  letter-spacing: 0.05em;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  padding: 1px 10px 0;
+  border: 2px solid var(--ink-soft);
+  border-radius: 225px 10px 255px 10px/10px 255px 10px 225px;
+  color: var(--ink-soft);
+  transform: rotate(-2deg);
+  white-space: nowrap;
 }
+.stamp-watch { color: #2f5d8a; border-color: #2f5d8a; }   /* 観測中：青 */
+.stamp-buy   { color: var(--accent); border-color: var(--accent); } /* 買い時：赤鉛筆 */
+.stamp-wait  { color: #8a6d3b; border-color: #8a6d3b; }   /* 様子見：茶 */
+.stamp-pass  { color: #7a7462; border-color: #7a7462; }   /* 見送り：グレー */
+.stamp-done  { color: #4a7c59; border-color: #4a7c59; }   /* 購入済み：緑 */
+.stamp-judged { color: var(--ink); border-color: var(--ink); } /* 判定済み：墨 */
+
 .tag {
   display: inline-block;
   font-family: "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN",
@@ -193,13 +204,29 @@ h3 { font-size: 1.08rem; margin: 26px 0 8px; }
   background: linear-gradient(transparent 58%, var(--accent-soft) 58%);
   vertical-align: 1px;
 }
-.entry-title { font-size: 1.18rem; line-height: 1.55; margin: 3px 0 4px; }
-.entry-title a { color: var(--ink); }
-.entry-title a:hover {
+
+/* 案件の索引：スタンプ＋案件名＋状態メモ */
+.cases { margin: 0 0 8px; }
+.case {
+  margin: 0 0 26px;
+  padding-bottom: 16px;
+  border-bottom: 1px dotted var(--pencil);
+}
+.case:last-child { border-bottom: none; margin-bottom: 8px; }
+.case-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-bottom: 4px;
+}
+.case-title { font-size: 1.18rem; line-height: 1.55; margin: 0; }
+.case-title a { color: var(--ink); }
+.case-title a:hover {
   text-decoration: none;
   background: linear-gradient(transparent 68%, var(--marker) 68%);
 }
-.entry-body { margin: 0; font-size: 0.96rem; color: var(--ink); line-height: 1.9; }
+.case-body { margin: 0; font-size: 0.96rem; line-height: 1.9; }
 
 /* PR表記ブロック（小さなメモ＋テープ） */
 .pr-note {
