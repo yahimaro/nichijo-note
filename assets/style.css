@@ -130,14 +130,7 @@ h3 { font-size: 1.08rem; margin: 26px 0 8px; }
   margin-left: 10px;
 }
 
-/* 案件の索引：ラベル＋案件名＋状態メモ */
 .cases { margin: 0 0 8px; }
-.case {
-  margin: 0 0 24px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--line-soft);
-}
-.case:last-child { border-bottom: none; margin-bottom: 8px; }
 .case-head {
   display: flex;
   align-items: center;
@@ -339,7 +332,7 @@ figure.chart svg { display: block; width: 100%; height: auto; }
   --buy-bg: #fdecec;
   --cat-kaden: #2563eb;
   --cat-review: #1e7a46;
-  --cat-kakei: #b45309;
+  --cat-kakei: #8f4306;
 }
 .hero {
   background: var(--surface);
@@ -392,5 +385,15 @@ figure.chart svg { display: block; width: 100%; height: auto; }
 .conclusion { border-left: 5px solid var(--accent); background: var(--accent-bg); padding: 16px 20px; }
 table.compare tr:nth-child(even) td { background: #faf7ee; }
 table.compare td .price-big { color: var(--buy); }
-.empty-note { color: var(--ink-soft); font-size: 0.95rem; }
+.empty-note { color: #595f68; font-size: 0.95rem; }
 .chart-start-note { font-size: 0.85rem; color: var(--ink-soft); margin: 4px 0 8px; }
+
+@media (max-width: 700px) {
+  table.compare { font-size: 0.84rem; }
+  table.compare th, table.compare td { padding: 6px 6px; overflow-wrap: anywhere; }
+  .price-big { font-size: 1.08rem; }
+  figure.chart { overflow-x: auto; }
+  figure.chart svg { min-width: 430px; }
+  .case { padding: 14px 15px 12px; }
+  .feature-card { padding: 14px 15px 12px; }
+}
