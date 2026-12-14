@@ -332,3 +332,65 @@ figure.chart svg { display: block; width: 100%; height: auto; }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 8px; }
 .site-footer a { color: var(--ink-soft); }
 .site-footer p { margin: 2px 0; }
+
+/* --- 2026-12-15 改修：ヒーロー／カテゴリカード／案件カード --- */
+:root {
+  --buy: #b91c1c;
+  --buy-bg: #fdecec;
+  --cat-kaden: #2563eb;
+  --cat-review: #1e7a46;
+  --cat-kakei: #b45309;
+}
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 30px 28px 26px;
+  margin: 10px 0 8px;
+}
+.hero-logo { display: block; height: 52px; width: auto; max-width: 100%; }
+.hero-tag { font-size: 1.12rem; margin: 12px 0 4px; line-height: 1.7; }
+.hero-sub { color: var(--ink-soft); font-size: 0.94rem; margin: 0; }
+.feature-card {
+  border: 2px solid var(--buy);
+  background: var(--buy-bg);
+  border-radius: 10px;
+  padding: 16px 20px 14px;
+  margin: 18px 0 4px;
+}
+.feature-card .fc-label { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:2px; }
+.feature-card h3 { margin: 2px 0 4px; font-size: 1.18rem; }
+.feature-card h3 a { color: var(--ink); }
+.feature-card h3 a:hover { color: var(--buy); text-decoration: none; }
+.feature-card p { margin: 0; font-size: 0.95rem; line-height: 1.8; }
+.stamp-buy { color: #ffffff; background: var(--buy); font-size: 0.85rem; padding: 2px 11px; }
+.case-price { font-size: 1.3rem; font-weight: 700; white-space: nowrap; }
+.case-price small { font-size: 0.78rem; font-weight: 400; color: var(--ink-soft); }
+.cat-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 4px 0 8px; }
+.cat-card {
+  display: block; background: var(--surface); border: 1px solid var(--line);
+  border-top: 4px solid var(--accent); border-radius: 10px; padding: 16px 16px 12px; color: var(--ink);
+}
+.cat-card:hover { text-decoration: none; border-color: var(--ink-soft); }
+.cat-card .cat-icon { display:block; margin-bottom: 8px; }
+.cat-card .cat-icon svg { width: 34px; height: 34px; display:block; }
+.cat-card strong { font-size: 1.05rem; display:block; line-height:1.5; }
+.cat-card p { margin: 4px 0 0; font-size: 0.88rem; color: var(--ink-soft); line-height: 1.7; }
+.cat-kaden { border-top-color: var(--cat-kaden); } .cat-kaden .cat-icon { color: var(--cat-kaden); }
+.cat-review { border-top-color: var(--cat-review); } .cat-review .cat-icon { color: var(--cat-review); }
+.cat-kakei { border-top-color: var(--cat-kakei); } .cat-kakei .cat-icon { color: var(--cat-kakei); }
+@media (max-width: 700px) {
+  .cat-cards { grid-template-columns: 1fr; }
+  .hero { padding: 22px 18px 18px; }
+  .hero-logo { height: 40px; }
+}
+.case {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 16px 20px 14px; margin: 0 0 16px;
+}
+.case:last-child { border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+.conclusion { border-left: 5px solid var(--accent); background: var(--accent-bg); padding: 16px 20px; }
+table.compare tr:nth-child(even) td { background: #faf7ee; }
+table.compare td .price-big { color: var(--buy); }
+.empty-note { color: var(--ink-soft); font-size: 0.95rem; }
+.chart-start-note { font-size: 0.85rem; color: var(--ink-soft); margin: 4px 0 8px; }

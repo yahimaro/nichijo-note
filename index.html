@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>daily notes｜家電の価格と買い物の記録</title>
 <meta name="description" content="家電の価格を調べたり、買ったものを記録したりしているサイトです。">
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/style.css?v=5">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2322252a'/%3E%3Ctext x='32' y='45' font-family='sans-serif' font-size='38' font-weight='bold' fill='white' text-anchor='middle'%3Ed%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -25,65 +25,72 @@
 <div class="wrap layout">
 <main class="main-col">
 
+  <section class="hero">
+    <img class="hero-logo" src="assets/logo.svg" alt="daily notes">
+    <p class="hero-tag">様々なもののお得が発信できたらな。</p>
+    <p class="hero-sub">家電の価格を楽天市場で記録して、買い時を考えています。</p>
+    <div class="feature-card">
+      <div class="fc-label"><span class="stamp stamp-buy">買い時</span><span style="font-size:0.85rem;color:var(--ink-soft);">いまの買い時</span></div>
+      <h3><a href="kaden-sentakuki-futari.html">洗濯機（二人暮らし）：日立 BW-V80M</a></h3>
+      <p>楽天市場の最安 <span class="case-price">¥79,200</span>（2026-12-14確認）。後継機より約9千円安く、仕様はあまり変わりません。</p>
+    </div>
+  </section>
+
   <h2 class="section-title">カテゴリ</h2>
-  <ul class="toc">
-    <li>
-      <a href="kaden.html">家電と価格しらべ</a>
+  <div class="cat-cards">
+    <a class="cat-card cat-kaden" href="kaden.html">
+      <span class="cat-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><rect x="10" y="6" width="28" height="36" rx="3"/><circle cx="24" cy="25" r="8"/><circle cx="24" cy="25" r="2.5" fill="currentColor" stroke="none"/><circle cx="15" cy="11.5" r="1.6" fill="currentColor" stroke="none"/></svg></span>
+      <strong>家電と価格しらべ</strong>
       <p>家電の価格を記録して、いつ買うのがいいか考えます。</p>
-    </li>
-    <li>
-      <a href="review.html">買い物とレビュー</a>
+    </a>
+    <a class="cat-card cat-review" href="review.html">
+      <span class="cat-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M8 14h32l-3 24a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3L8 14z"/><path d="M17 14a7 7 0 0 1 14 0"/></svg></span>
+      <strong>買い物とレビュー</strong>
       <p>買ったものを使ってみた感想。良かったところも、気になったところも書きます。</p>
-    </li>
-    <li>
-      <a href="kakei.html">家計と暮らし</a>
+    </a>
+    <a class="cat-card cat-kakei" href="kakei.html">
+      <span class="cat-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><rect x="7" y="12" width="34" height="26" rx="3"/><path d="M7 20h34"/><circle cx="24" cy="29" r="4"/></svg></span>
+      <strong>家計と暮らし</strong>
       <p>支出を見直したりした記録です。</p>
-    </li>
-  </ul>
+    </a>
+  </div>
 
   <h2 class="section-title">観測記録の索引</h2>
   <div class="cases">
     <article class="case">
       <div class="case-head">
-        <span class="stamp stamp-watch">観測中</span>
-        <h3 class="case-title"><a href="kaden-sentakuki-large.html">洗濯機（大家族）：14kgの AQUA は楽天市場で取り扱いなし</a></h3>
+        <span class="stamp stamp-buy">買い時</span>
+        <h3 class="case-title"><a href="kaden-sentakuki-futari.html">洗濯機（二人暮らし）：8kgは「1世代前」が約9千円安い</a></h3>
       </div>
-      <p class="case-body">AQUA AQW-VX14A（14kg）は、楽天市場で新品の取り扱いがありませんでした。楽天で在庫が出たら、そこから価格を追います。</p>
+      <p class="case-body">日立 BW-V80M（楽天市場の最安 <span class="case-price">¥79,200</span>、2026-12-14確認）と後継機を比べたら、機能はあまり変わらず、値段は約9千円違いました。</p>
     </article>
     <article class="case">
       <div class="case-head">
         <span class="stamp stamp-wait">様子見</span>
         <h3 class="case-title"><a href="kaden-sentakuki-family.html">洗濯機（ファミリー）：12kg・自動投入つき2機種を楽天市場で見ていく</a></h3>
       </div>
-      <p class="case-body">東芝 AW-12DPB6（楽天市場の最安 ¥131,799）と AQUA AQW-VP12B（楽天市場の最安 ¥144,800）。楽天での記録は始めたばかりなので、しばらく見てから判断します。</p>
+      <p class="case-body">東芝 AW-12DPB6（楽天市場の最安 <span class="case-price">¥131,799</span>）と AQUA AQW-VP12B（楽天市場の最安 <span class="case-price">¥144,800</span>）。どちらも2026-12-14確認。楽天での記録は始めたばかりなので、しばらく見てから判断します。</p>
     </article>
     <article class="case">
       <div class="case-head">
-        <span class="stamp stamp-buy">買い時</span>
-        <h3 class="case-title"><a href="kaden-sentakuki-futari.html">洗濯機（二人暮らし）：8kgは「1世代前」が約9千円安い</a></h3>
+        <span class="stamp stamp-watch">観測中</span>
+        <h3 class="case-title"><a href="kaden-reizouko-hitori.html">冷蔵庫（一人暮らし）：162〜170Lを楽天市場で見ていく</a></h3>
       </div>
-      <p class="case-body">日立 BW-V80M（楽天市場の最安 ¥79,200）と後継機を比べたら、機能はあまり変わらず、値段は約9千円違いました。</p>
+      <p class="case-body">ハイセンス HR-D16F（162L、楽天市場の最安 <span class="case-price">¥34,700</span>）とアイリスオーヤマ IRSD-17A（170L、<span class="case-price">¥35,820</span>）。どちらも2026-12-15確認。記録を始めたところです。</p>
     </article>
     <article class="case">
       <div class="case-head">
         <span class="stamp stamp-judged">判定済み</span>
         <h3 class="case-title"><a href="kaden-sentakuki-hitori.html">洗濯機（一人暮らし）：5kg・3万円切りが現実解だった</a></h3>
       </div>
-      <p class="case-body">アイリスオーヤマ IAW-T504（5kg、楽天市場の最安 ¥25,800）。楽天では公式店が最安でした。必要なときに買えばいいと思います。</p>
+      <p class="case-body">アイリスオーヤマ IAW-T504（5kg、楽天市場の最安 <span class="case-price">¥25,800</span>、2026-12-14確認）。楽天では公式店が最安でした。必要なときに買えばいいと思います。</p>
     </article>
     <article class="case">
       <div class="case-head">
-        <span class="stamp stamp-done">購入済み</span>
-        <h3 class="case-title"><a href="#">（ダミー）オーブンレンジ買い替え</a></h3>
+        <span class="stamp stamp-watch">観測中</span>
+        <h3 class="case-title"><a href="kaden-sentakuki-large.html">洗濯機（大家族）：14kgの AQUA は楽天市場で取り扱いなし</a></h3>
       </div>
-      <p class="case-body">壊れたオーブンレンジを買い替えた記録。型落ちを選んだ理由と、使ってみた感想です。</p>
-    </article>
-    <article class="case">
-      <div class="case-head">
-        <span class="stamp stamp-wait">様子見</span>
-        <h3 class="case-title"><a href="#">（ダミー）月の支出の見直し</a></h3>
-      </div>
-      <p class="case-body">家計簿アプリの記録を見て、項目ごとに支出の目標を決めた記録です。</p>
+      <p class="case-body">AQUA AQW-VX14A（14kg）は、楽天市場で新品の取り扱いがありませんでした（2026-12-14確認）。楽天で在庫が出たら、そこから価格を追います。</p>
     </article>
   </div>
 
@@ -98,12 +105,13 @@
     </ul>
   </div>
   <div class="side-block">
-    <h3 class="side-title">観測中の案件</h3>
+    <h3 class="side-title">家電の記録</h3>
     <ul class="side-cases">
       <li><span class="stamp stamp-watch">観測中</span><a href="kaden-sentakuki-large.html">洗濯機（大家族）：AQUA AQW-VX14A</a></li>
       <li><span class="stamp stamp-wait">様子見</span><a href="kaden-sentakuki-family.html">洗濯機（ファミリー）：12kg・自動投入つき2機種</a></li>
       <li><span class="stamp stamp-buy">買い時</span><a href="kaden-sentakuki-futari.html">洗濯機（二人暮らし）：日立 BW-V80M</a></li>
       <li><span class="stamp stamp-judged">判定済み</span><a href="kaden-sentakuki-hitori.html">洗濯機（一人暮らし）：IAW-T504</a></li>
+      <li><span class="stamp stamp-watch">観測中</span><a href="kaden-reizouko-hitori.html">冷蔵庫（一人暮らし）：ハイセンス HR-D16F ほか</a></li>
     </ul>
   </div>
   <div class="side-block">
@@ -112,6 +120,7 @@
       <li><a href="kaden-sentakuki-family.html">東芝 AW-12DPB6</a><span class="move"><strong>¥131,799</strong></span><span class="move-note">apex楽天市場店（2026-12-14確認）</span></li>
       <li><a href="kaden-sentakuki-futari.html">日立 BW-V80M</a><span class="move"><strong>¥79,200</strong></span><span class="move-note">GIMMICK（2026-12-14確認）</span></li>
       <li><a href="kaden-sentakuki-hitori.html">アイリスオーヤマ IAW-T504</a><span class="move"><strong>¥25,800</strong></span><span class="move-note">アイリスプラザ（2026-12-14確認）</span></li>
+      <li><a href="kaden-reizouko-hitori.html">ハイセンス HR-D16F</a><span class="move"><strong>¥34,700</strong></span><span class="move-note">ヤマダ電機 楽天市場店（2026-12-15確認）</span></li>
     </ul>
   </div>
   <div class="side-block">
