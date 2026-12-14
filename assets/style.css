@@ -10,7 +10,7 @@
   --bg: #f4efe4;
   --surface: #ffffff;
   --ink: #22252a;
-  --ink-soft: #6b7280;
+  --ink-soft: #595f68;
   --line: #ddd5c0;
   --line-soft: #e9e2cf;
   --accent: #2563eb;
@@ -352,9 +352,9 @@ figure.chart svg { display: block; width: 100%; height: auto; }
   margin: 18px 0 4px;
 }
 .feature-card .fc-label { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:2px; }
-.feature-card h3 { margin: 2px 0 4px; font-size: 1.18rem; }
-.feature-card h3 a { color: var(--ink); }
-.feature-card h3 a:hover { color: var(--buy); text-decoration: none; }
+.feature-card .fc-title { margin: 2px 0 4px; font-size: 1.18rem; font-weight: 700; line-height: 1.55; }
+.feature-card .fc-title a { color: var(--ink); }
+.feature-card .fc-title a:hover { color: var(--buy); text-decoration: none; }
 .feature-card p { margin: 0; font-size: 0.95rem; line-height: 1.8; }
 .stamp-buy { color: #ffffff; background: var(--buy); font-size: 0.85rem; padding: 2px 11px; }
 .case-price { font-size: 1.3rem; font-weight: 700; white-space: nowrap; }
@@ -384,16 +384,23 @@ figure.chart svg { display: block; width: 100%; height: auto; }
 .case:last-child { border-bottom: 1px solid var(--line); margin-bottom: 8px; }
 .conclusion { border-left: 5px solid var(--accent); background: var(--accent-bg); padding: 16px 20px; }
 table.compare tr:nth-child(even) td { background: #faf7ee; }
-table.compare td .price-big { color: var(--buy); }
+
 .empty-note { color: #595f68; font-size: 0.95rem; }
 .chart-start-note { font-size: 0.85rem; color: var(--ink-soft); margin: 4px 0 8px; }
 
 @media (max-width: 700px) {
   table.compare { font-size: 0.84rem; }
-  table.compare th, table.compare td { padding: 6px 6px; overflow-wrap: anywhere; }
+  table.compare th, table.compare td { padding: 6px 6px; overflow-wrap: break-word; }
   .price-big { font-size: 1.08rem; }
   figure.chart { overflow-x: auto; }
   figure.chart svg { min-width: 430px; }
   .case { padding: 14px 15px 12px; }
   .feature-card { padding: 14px 15px 12px; }
 }
+
+.start-box {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+  padding: 12px 18px 6px; margin: 18px 0 24px;
+}
+.start-line { margin: 0 0 6px; font-size: 0.98rem; }
+.start-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 9px; }
