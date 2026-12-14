@@ -1,0 +1,211 @@
+/* 日常ノート - 共通スタイル
+   白基調 / ノートの罫線と付箋のアクセント / スマホ優先 / ライト・ダーク両対応 */
+
+:root {
+  --bg: #fdfcf9;
+  --surface: #ffffff;
+  --ink: #2b2b28;
+  --ink-soft: #5c5c55;
+  --line: #e4e1d8;
+  --rule: #d8e2ee;          /* ノートの罫線（淡い青） */
+  --accent: #b3543f;        /* 赤鉛筆のような差し色 */
+  --accent-soft: #f7e8e2;
+  --sticky: #fff3b0;        /* 付箋の黄色 */
+  --sticky-ink: #6b5d1e;
+  --link: #2f5d8a;
+  --radius: 10px;
+  --max: 760px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1c1a;
+    --surface: #262624;
+    --ink: #ece9e0;
+    --ink-soft: #b3b0a4;
+    --line: #3d3d38;
+    --rule: #33404f;
+    --accent: #e08a72;
+    --accent-soft: #3d2c26;
+    --sticky: #4d4423;
+    --sticky-ink: #f0df9a;
+    --link: #8fb8dd;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 17px; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", YuGothic,
+    "Noto Sans JP", system-ui, -apple-system, sans-serif;
+  line-height: 1.85;
+  -webkit-text-size-adjust: 100%;
+}
+
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+/* ヘッダー */
+.site-header {
+  border-bottom: 3px double var(--line);
+  padding: 22px 0 14px;
+  margin-bottom: 8px;
+}
+.site-title {
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin: 0;
+}
+.site-title a { color: var(--ink); }
+.site-title a:hover { text-decoration: none; color: var(--accent); }
+.site-tagline { color: var(--ink-soft); font-size: 0.92rem; margin: 4px 0 12px; }
+
+.site-nav { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.95rem; }
+.site-nav a { color: var(--ink); padding: 2px 0; border-bottom: 2px solid transparent; }
+.site-nav a:hover { border-bottom-color: var(--accent); text-decoration: none; }
+
+/* 罫線ノート風セクション */
+.note-section {
+  background-image: repeating-linear-gradient(
+    to bottom, transparent 0, transparent 35px, var(--rule) 35px, var(--rule) 36px);
+  padding: 10px 0 6px;
+}
+
+h2.section-title {
+  font-size: 1.25rem;
+  margin: 28px 0 14px;
+  padding-left: 10px;
+  border-left: 5px solid var(--accent);
+  line-height: 1.4;
+}
+h3 { font-size: 1.08rem; margin: 26px 0 8px; }
+
+/* 記事カード */
+.card-list { display: grid; gap: 14px; margin: 0 0 8px; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.card h3 { margin: 0 0 6px; font-size: 1.1rem; line-height: 1.5; }
+.card h3 a { color: var(--ink); }
+.card h3 a:hover { color: var(--accent); text-decoration: none; }
+.card p { margin: 0; color: var(--ink-soft); font-size: 0.94rem; }
+.card .meta { font-size: 0.82rem; color: var(--ink-soft); margin-bottom: 6px; }
+
+.tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  margin-right: 6px;
+  vertical-align: 1px;
+}
+
+/* カテゴリ入口 */
+.category-grid { display: grid; gap: 14px; }
+@media (min-width: 640px) { .category-grid { grid-template-columns: repeat(3, 1fr); } }
+.category-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  text-align: center;
+}
+.category-box .emoji { font-size: 1.6rem; display: block; margin-bottom: 6px; }
+.category-box a { font-weight: 700; color: var(--ink); }
+.category-box a:hover { color: var(--accent); text-decoration: none; }
+.category-box p { margin: 6px 0 0; font-size: 0.86rem; color: var(--ink-soft); line-height: 1.6; }
+
+/* 付箋 */
+.sticky {
+  background: var(--sticky);
+  color: var(--sticky-ink);
+  border-radius: 3px;
+  padding: 14px 18px;
+  margin: 22px 0;
+  font-size: 0.94rem;
+  line-height: 1.7;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.10);
+  transform: rotate(-0.6deg);
+}
+.sticky strong { display: block; margin-bottom: 4px; }
+
+/* PR表記ブロック */
+.pr-note {
+  border: 1px dashed var(--accent);
+  background: var(--accent-soft);
+  border-radius: var(--radius);
+  padding: 10px 16px;
+  font-size: 0.86rem;
+  color: var(--ink);
+  margin: 18px 0;
+  line-height: 1.7;
+}
+
+/* 記事本文 */
+.article-body p { margin: 0 0 1.1em; }
+.article-body ul, .article-body ol { margin: 0 0 1.1em; padding-left: 1.4em; }
+.article-body li { margin-bottom: 0.3em; }
+
+.conclusion {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin: 20px 0;
+}
+.conclusion strong { color: var(--accent); }
+
+table.compare {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0 22px;
+  font-size: 0.92rem;
+  background: var(--surface);
+}
+table.compare th, table.compare td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+  line-height: 1.6;
+}
+table.compare th { background: var(--accent-soft); font-weight: 700; }
+
+.aff-link-box {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 14px 18px;
+  margin: 14px 0;
+}
+.aff-link-box .pr { font-size: 0.75rem; color: var(--accent); font-weight: 700; }
+.aff-link-box a { font-weight: 700; }
+
+.article-header .meta { color: var(--ink-soft); font-size: 0.88rem; margin: 6px 0 0; }
+.article-header h1 { font-size: 1.55rem; line-height: 1.45; margin: 14px 0 4px; }
+
+/* フッター */
+.site-footer {
+  border-top: 3px double var(--line);
+  margin-top: 48px;
+  padding: 20px 0 36px;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 10px; }
+.site-footer a { color: var(--ink-soft); }
+.site-footer p { margin: 4px 0; }
