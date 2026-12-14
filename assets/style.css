@@ -320,33 +320,6 @@ figure.chart svg { display: block; width: 100%; height: auto; }
 .chart .val { font-size: 12.5px; font-weight: 700; fill: var(--ink); }
 .chart .buyline-label { font-size: 11.5px; font-weight: 700; fill: #b91c1c; }
 
-/* 商品カード（画像＋製品名＋価格＋出典） */
-.product-cards {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin: 16px 0 24px;
-}
-.product-card {
-  flex: 1 1 190px;
-  max-width: 330px;
-  margin: 0;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 12px;
-}
-.product-card img {
-  display: block;
-  width: 100%;
-  height: 180px;
-  object-fit: contain;
-}
-.product-card figcaption { margin-top: 8px; line-height: 1.6; }
-.product-name { display: block; font-weight: 700; font-size: 0.95rem; }
-.product-price { display: block; font-size: 0.92rem; margin-top: 2px; }
-.product-source { display: block; font-size: 0.78rem; color: var(--ink-soft); margin-top: 4px; }
-
 /* フッター */
 .site-footer {
   border-top: 1px solid var(--line);
