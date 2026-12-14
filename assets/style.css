@@ -16,7 +16,7 @@
   --accent: #2563eb;
   --accent-bg: #eff4ff;
   --box-bg: #ffffff;
-  --max: 760px;
+  --max: 1120px;
   --font: "Space Grotesk", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN",
     "Hiragino Sans", "Yu Gothic", YuGothic, "Noto Sans JP", system-ui,
     -apple-system, sans-serif;
@@ -227,6 +227,98 @@ table.compare th {
   line-height: 1.5;
   margin: 10px 0 4px;
 }
+
+/* 2カラムレイアウト：広い画面では本文＋右サイドバー。狭い画面では1カラムに畳む */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 48px;
+  align-items: start;
+}
+.main-col { min-width: 0; }
+@media (max-width: 1023px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .sidebar { margin-top: 44px; }
+}
+
+/* サイドバー */
+.sidebar { font-size: 0.92rem; }
+.side-block {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 14px 16px 16px;
+  margin: 0 0 18px;
+}
+.side-title {
+  font-size: 0.95rem;
+  margin: 0 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line-soft);
+  line-height: 1.5;
+}
+.side-list { list-style: none; margin: 0; padding: 0; }
+.side-list li { padding: 5px 0; }
+.side-list a { font-weight: 700; color: var(--ink); }
+.side-list a:hover { color: var(--accent); text-decoration: none; }
+.side-cases { list-style: none; margin: 0; padding: 0; }
+.side-cases li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  line-height: 1.55;
+}
+.side-cases li:last-child { border-bottom: none; padding-bottom: 2px; }
+.side-cases a { color: var(--ink); }
+.side-cases a:hover { color: var(--accent); text-decoration: none; }
+.side-moves { list-style: none; margin: 0; padding: 0; }
+.side-moves li { padding: 8px 0; border-bottom: 1px solid var(--line-soft); line-height: 1.6; }
+.side-moves li:last-child { border-bottom: none; padding-bottom: 2px; }
+.side-moves a { font-weight: 700; color: var(--ink); }
+.side-moves a:hover { color: var(--accent); text-decoration: none; }
+.side-moves .move { display: block; font-size: 0.98rem; }
+.side-moves .move strong { font-size: 1.05rem; }
+.side-moves .move-note { display: block; font-size: 0.82rem; color: var(--ink-soft); }
+.side-about { margin: 0; line-height: 1.75; }
+
+/* 大きな価格表示 */
+.price-big {
+  font-size: 1.3rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* 価格推移グラフ（SVG自作） */
+figure.chart {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px 16px 8px;
+  margin: 18px 0 24px;
+}
+figure.chart svg { display: block; width: 100%; height: auto; }
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin: 0 0 6px;
+  color: #3c4048;
+}
+.chart-legend .sw {
+  display: inline-block;
+  width: 22px;
+  border-top: 3px solid;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+.chart .axis { font-size: 11px; fill: var(--ink-soft); }
+.chart .val { font-size: 12.5px; font-weight: 700; fill: var(--ink); }
+.chart .buyline-label { font-size: 11.5px; font-weight: 700; fill: #b91c1c; }
 
 /* フッター */
 .site-footer {
