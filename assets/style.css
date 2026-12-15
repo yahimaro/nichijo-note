@@ -7,12 +7,12 @@
    観測記録の状態は、色つきの小さなテキストラベルで示す。 */
 
 :root {
-  --bg: #f4efe4;
+  --bg: #faf8f1;
   --surface: #ffffff;
   --ink: #22252a;
   --ink-soft: #595f68;
-  --line: #ddd5c0;
-  --line-soft: #e9e2cf;
+  --line: #e3dcc6;
+  --line-soft: #eee8d5;
   --accent: #2563eb;
   --accent-bg: #eff4ff;
   --box-bg: #ffffff;

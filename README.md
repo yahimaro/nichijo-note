@@ -11,7 +11,12 @@
 | `index.html` | トップページ（カテゴリ入口、観測記録の索引） |
 | `kaden.html` | カテゴリ「家電と価格しらべ」（家族の人数ごとの索引） |
 | `kaden-sentakuki-*.html` | 洗濯機の観測記録（グループ別：hitori / futari / family / large） |
-| `kaden-reizouko-hitori.html` | 冷蔵庫（一人暮らし）の観測記録 |
+| `kaden-reizouko-*.html` | 冷蔵庫の観測記録（hitori / futari） |
+| `kaden-range-hitori.html` | 電子レンジ（一人暮らし）の観測記録 |
+| `kaden-soujiki-family.html` | 掃除機（ファミリー）の観測記録 |
+| `kaden-suihanki-family.html` | 炊飯器（ファミリー）の観測記録 |
+| `kaden-aircon-family.html` | エアコン（ファミリー）の観測記録 |
+| `kaden-tv-family.html` | テレビ（ファミリー）の観測記録 |
 | `review.html` | カテゴリ「買い物とレビュー」の記事一覧 |
 | `kakei.html` | カテゴリ「家計と暮らし」の記事一覧 |
 | `article-template.html` | 記事のテンプレート（記事を書くときの雛形） |
