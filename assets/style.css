@@ -214,6 +214,53 @@ table.compare th {
 }
 .aff-link-box a { font-weight: 700; }
 
+/* 商品カード（楽天市場の商品画像とアフィリエイトリンク） */
+.product-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 18px 0 24px;
+}
+.product-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 14px 16px 16px;
+}
+.product-card .pr {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #b91c1c;
+  background: #fdecec;
+  border-radius: 4px;
+  padding: 0 8px;
+  line-height: 1.7;
+  margin-bottom: 8px;
+}
+.product-card-img { display: block; margin-bottom: 10px; }
+.product-card-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+.product-card-name { margin: 0 0 4px; font-weight: 700; line-height: 1.55; }
+.product-card-name a { color: var(--ink); }
+.product-card-name a:hover { color: var(--accent); text-decoration: none; }
+.product-card-price { margin: 0 0 10px; font-size: 0.92rem; color: #3c4048; }
+.product-card-btn {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  padding: 6px 16px;
+  border-radius: 6px;
+}
+.product-card-btn:hover { text-decoration: none; opacity: 0.88; }
+
 .article-header .meta { margin: 8px 0 0; line-height: 1.6; }
 .article-header h1 {
   font-size: 1.55rem;
