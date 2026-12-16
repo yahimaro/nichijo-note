@@ -1,25 +1,27 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600;700&family=Fira+Sans:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap');
 
 /* nichijo-note.net - 共通スタイル
-   生成りの背景を通し、白い面は比較表や補足ボックスなど一部の要素だけ。
-   装飾最小限。アクセントカラーは1色（青）だけ。
-   欧文・数字は Space Grotesk、日本語は Zen Kaku Gothic New。
+   2026-12-16 データサイト化：デザイン案A（Analytics Dashboard パレット）。
+   背景 #F8FAFC、白い面、プライマリ #1E40AF、セカンダリ #3B82F6、罫線 #DBEAFE。
+   欧文は Fira Sans、数字は Fira Code（等幅・tabular-nums）、日本語は Noto Sans JP。
    観測記録の状態は、色つきの小さなテキストラベルで示す。 */
 
 :root {
-  --bg: #faf8f1;
+  --bg: #F8FAFC;
   --surface: #ffffff;
-  --ink: #22252a;
-  --ink-soft: #595f68;
-  --line: #e3dcc6;
-  --line-soft: #eee8d5;
-  --accent: #2563eb;
-  --accent-bg: #eff4ff;
+  --ink: #1F2937;
+  --ink-soft: #475569;
+  --line: #DBEAFE;
+  --line-soft: #EDF2F9;
+  --accent: #1E40AF;
+  --accent-bg: #E9EEF6;
   --box-bg: #ffffff;
+  --head: #1E3A8A;
   --max: 1120px;
-  --font: "Space Grotesk", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN",
-    "Hiragino Sans", "Yu Gothic", YuGothic, "Noto Sans JP", system-ui,
+  --font: "Fira Sans", "Noto Sans JP", "Hiragino Kaku Gothic ProN",
+    "Hiragino Sans", "Yu Gothic", YuGothic, system-ui,
     -apple-system, sans-serif;
+  --font-num: "Fira Code", "Noto Sans JP", monospace;
 }
 
 * { box-sizing: border-box; }
@@ -36,6 +38,7 @@ body {
 }
 
 h1, h2, h3 { font-family: var(--font); }
+h1, h2.section-title { color: var(--head); }
 
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -430,7 +433,7 @@ figure.chart svg { display: block; width: 100%; height: auto; }
 }
 .case:last-child { border-bottom: 1px solid var(--line); margin-bottom: 8px; }
 .conclusion { border-left: 5px solid var(--accent); background: var(--accent-bg); padding: 16px 20px; }
-table.compare tr:nth-child(even) td { background: #faf7ee; }
+table.compare tr:nth-child(even) td { background: #F4F8FD; }
 
 .empty-note { color: #595f68; font-size: 0.95rem; }
 .chart-start-note { font-size: 0.85rem; color: var(--ink-soft); margin: 4px 0 8px; }
@@ -496,3 +499,47 @@ table.compare tr:nth-child(even) td { background: #faf7ee; }
 }
 .start-line { margin: 0 0 6px; font-size: 0.98rem; }
 .start-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 9px; }
+
+
+/* --- 2026-12-16 データサイト版（デザイン案A）：ジャンルページ／価格表・スペック表 --- */
+.ds-wrap { padding-bottom: 8px; }
+.ds-h1 { font-size: 1.5rem; color: var(--head); margin: 22px 0 2px; letter-spacing: .01em; line-height: 1.45; }
+.ds-tagline { font-size: 1.05rem; margin: 6px 0 2px; }
+.ds-updated { font-size: .88rem; color: var(--ink-soft); margin: 2px 0 0; line-height: 1.7; }
+.ds-h2 { font-size: 1.08rem; color: var(--head); margin: 30px 0 10px; display: flex; align-items: center; gap: 9px; line-height: 1.5; }
+.ds-h2::before { content: ""; width: 9px; height: 9px; border-radius: 3px; background: #3B82F6; flex-shrink: 0; }
+.genres { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 2px; }
+.genres a, .genres span { display: inline-block; padding: 6px 15px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: .9rem; color: var(--ink); text-decoration: none; line-height: 1.5; }
+.genres a:hover { border-color: #3B82F6; color: var(--accent); text-decoration: none; }
+.genres .active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: 0 1px 3px rgba(30,64,175,.05); }
+table.price, table.spec { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 660px; font-size: .93rem; line-height: 1.55; }
+table.spec { min-width: 900px; }
+table.price th, table.price td, table.spec th, table.spec td { padding: 10px 14px; border-bottom: 1px solid var(--line-soft); text-align: right; vertical-align: top; white-space: nowrap; }
+table.price thead th, table.spec thead th { position: sticky; top: 0; background: var(--accent-bg); color: var(--head); font-size: .8rem; font-weight: 700; z-index: 2; text-align: right; }
+table.price th:first-child, table.price td:first-child, table.spec th:first-child, table.spec td:first-child { text-align: left; }
+table.price tbody tr, table.spec tbody tr { transition: background .15s; }
+table.price tbody tr:hover, table.spec tbody tr:hover { background: #F2F7FE; }
+table.price tbody tr:last-child td, table.spec tbody tr:last-child td { border-bottom: none; }
+table.price td.name { font-weight: 700; white-space: normal; min-width: 190px; color: var(--head); }
+table.price td.name a { color: var(--head); text-decoration: none; }
+table.price td.name a:hover { color: #3B82F6; text-decoration: underline; }
+table.price .pr, table.spec .pr { display: inline-block; font-size: .66rem; font-weight: 700; color: #D97706; border: 1px solid #D97706; background: #fff; border-radius: 4px; padding: 0 4px; margin-left: 6px; vertical-align: 2px; line-height: 1.6; }
+table.price td:not(.name), table.spec td:not(:first-child) { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+table.price .price-now { font-size: 1.12rem; font-weight: 700; color: var(--head); }
+table.price .sub { display: block; font-size: .76rem; color: var(--ink-soft); font-family: var(--font); }
+.mark { display: inline-block; font-weight: 700; font-size: .86rem; padding: 3px 13px; border-radius: 999px; font-family: var(--font); line-height: 1.6; }
+.mark-buy { color: #DC2626; background: #FEF2F2; border: 1px solid #DC2626; }
+.mark-wait { color: var(--ink-soft); background: var(--accent-bg); border: 1px solid #B6C2D2; }
+table.spec th:first-child, table.spec td:first-child { position: sticky; left: 0; background: #F4F8FD; font-weight: 700; color: var(--head); z-index: 1; font-family: var(--font); }
+table.spec thead th:first-child { background: var(--accent-bg); z-index: 3; }
+table.spec th:not(:first-child), table.spec td:not(:first-child) { text-align: center; white-space: normal; min-width: 104px; }
+table.spec td.na, .na { color: #A9B8CC; }
+.notes { margin: 26px 0 0; padding-left: 18px; font-size: .84rem; color: var(--ink-soft); line-height: 1.75; }
+.notes li { margin-bottom: 4px; }
+.genre-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 6px 0 10px; }
+.genre-card { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px 14px; color: var(--ink); box-shadow: 0 1px 3px rgba(30,64,175,.05); }
+.genre-card:hover { text-decoration: none; border-color: #3B82F6; }
+.genre-card strong { display: block; font-size: 1.12rem; color: var(--head); margin-bottom: 6px; line-height: 1.5; }
+.genre-card .gc-meta { display: block; font-size: .88rem; color: var(--ink-soft); line-height: 1.65; font-variant-numeric: tabular-nums; }
+.ds-hero { margin-top: 10px; }
