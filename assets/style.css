@@ -531,8 +531,14 @@ table.price .sub { display: block; font-size: .76rem; color: var(--ink-soft); fo
 .mark { display: inline-block; font-weight: 700; font-size: .86rem; padding: 3px 13px; border-radius: 999px; font-family: var(--font); line-height: 1.6; }
 .mark-buy { color: #DC2626; background: #FEF2F2; border: 1px solid #DC2626; }
 .mark-wait { color: var(--ink-soft); background: var(--accent-bg); border: 1px solid #B6C2D2; }
-table.spec th:first-child, table.spec td:first-child { position: sticky; left: 0; background: #F4F8FD; font-weight: 700; color: var(--head); z-index: 1; font-family: var(--font); }
-table.spec thead th:first-child { background: var(--accent-bg); z-index: 3; }
+.mark-none { color: var(--ink-soft); font-family: var(--font); }
+@media (max-width: 640px) {
+  table.price, table.spec { font-size: .88rem; }
+  table.price th, table.price td, table.spec th, table.spec td { padding: 8px 10px; }
+  table.spec th:not(:first-child), table.spec td:not(:first-child) { min-width: 92px; }
+}
+table.spec th:first-child, table.spec td:first-child { background: #F4F8FD; font-weight: 700; color: var(--head); font-family: var(--font); }
+table.spec thead th:first-child { background: var(--accent-bg); }
 table.spec th:not(:first-child), table.spec td:not(:first-child) { text-align: center; white-space: normal; min-width: 104px; }
 table.spec td.na, .na { color: #A9B8CC; }
 .notes { margin: 26px 0 0; padding-left: 18px; font-size: .84rem; color: var(--ink-soft); line-height: 1.75; }
