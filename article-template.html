@@ -6,7 +6,7 @@
 <!-- 記事を書くとき: タイトルと説明文を書き換える -->
 <title>（記事タイトル）｜daily notes</title>
 <meta name="description" content="（記事の内容を1〜2文で）">
-<link rel="stylesheet" href="assets/style.css?v=7">
+<link rel="stylesheet" href="assets/style.css?v=8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2322252a'/%3E%3Ctext x='32' y='45' font-family='sans-serif' font-size='38' font-weight='bold' fill='white' text-anchor='middle'%3Ed%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -28,7 +28,7 @@
 <div class="article-header">
 <!-- 状態ラベル：観測中／買い時／様子見／見送り／購入済み／判定済み から選び、クラスも対応するもの（stamp-watch／stamp-buy／stamp-wait／stamp-pass／stamp-done／stamp-judged）に変える -->
 <p class="meta"><span class="stamp stamp-watch">観測中</span><span class="tag">カテゴリ名</span></p>
-<h1>（タイトル：案件名＋結論が伝わる見出しにする）</h1>
+<h1>（タイトル：「◯◯用◯◯のおすすめ」の形にする。例：一人用洗濯機のおすすめ）</h1>
 </div>
 
 <!-- PR表記：広告を含む記事では必ず残す。広告を含まない記事では削除可 -->
@@ -38,60 +38,61 @@
 
 <div class="article-body">
 
-<!-- 1. 判定（結論を先に） -->
-<h3>判定</h3>
-<div class="conclusion">
-<p><strong>判定：</strong>（結論を2〜3文で先に書く。おすすめはこれ、理由はこれ、と短く）</p>
+<!-- 記事の型（サンプル10）：一人称で書く。構成は「気になった◯◯（導入＋代表商品のヒーローカード）→比べてみた→価格の動き→買う前に見ておきたいこと→私の判定→参考リンク→更新履歴」 -->
+
+<!-- 1. 導入＋代表商品カード -->
+<h3>気になった（家電名）</h3>
+<p>（一人称で導入：何を調べていて、どの商品が気になったか。スペックや容量の目安など事実を短く）</p>
+
+<div class="hero-card">
+<a class="hero-card-img" href="（楽天アフィリエイトリンク）" rel="sponsored noopener" target="_blank"><img src="（楽天CDNの商品画像URL）" alt="（商品名）" loading="lazy"></a>
+<div>
+<p class="hero-card-name"><a href="（楽天アフィリエイトリンク）" rel="sponsored noopener" target="_blank">（商品名）</a> <span class="pr">PR</span></p>
+<p class="hero-card-price">¥XX,XXX</p>
+<p class="hero-card-shop">（最安の店名）／（確認日）確認／送料無料</p>
+<a class="hero-card-btn" href="（楽天アフィリエイトリンク）" rel="sponsored noopener" target="_blank">楽天市場で見る</a>
 </div>
+</div>
+<!-- 画像のない商品は hero-card-img の行を省く。代表以外の候補は product-cards に並べる -->
 
-<p>（導入：なぜ調べたのか・買ったのかを短く）</p>
-
-<!-- 2. 調べた条件 -->
-<h3>調べた条件</h3>
-<ul>
-<li>対象：（何を調べたか・買おうとしたか）</li>
-<li>予算：（上限）</li>
-<li>必須条件：（譲れない条件）</li>
-<li>調べた期間・方法：（いつ、どこで調べたか）</li>
-</ul>
-
-<!-- 3. 価格の動き（根拠になるデータ） -->
-<h3>価格の動き</h3>
-<p>（価格の推移やスペック、実測値など、判定のもとになったデータを書く）</p>
-
+<!-- 2. 比較 -->
+<h3>比べてみた</h3>
 <table class="compare">
 <tr><th>項目</th><th>候補A</th><th>候補B</th></tr>
-<tr><td>価格</td><td>（例）¥XX,XXX</td><td>（例）¥XX,XXX</td></tr>
+<tr><td>最安価格（楽天市場、確認日）</td><td>（例）¥XX,XXX</td><td>（例）¥XX,XXX</td></tr>
+<tr><td>最安のショップ（楽天市場）</td><td>（例）</td><td>（例）</td></tr>
 <tr><td>特徴</td><td>（例）</td><td>（例）</td></tr>
-<tr><td>向いている人</td><td>（例）</td><td>（例）</td></tr>
 </table>
 
-<!-- 4. 良かった点・気になった点 -->
-<h3>良かった点</h3>
+<!-- 3. 価格の動き -->
+<h3>価格の動き</h3>
+<p>（日付ごとの最安と店名を記録する）</p>
+
+<!-- 4. 買う前に見ておきたいこと -->
+<h3>買う前に見ておきたいこと</h3>
 <ul>
-<li>（実際に使って・調べて良かった点）</li>
-<li>（　〃　）</li>
+<li>（設置・サイズ・付帯費用など、注文前に確認すること）</li>
 </ul>
 
-<h3>気になった点</h3>
-<ul>
-<li>（気になった点・注意点）</li>
-<li>（　〃　）</li>
-</ul>
-
-<!-- 5. その後 -->
-<h3>その後</h3>
-<p>（買った・見送った・まだ見ているなど、その後を書く。状態が変わったらラベルも変える）</p>
+<!-- 5. 判定：必ず価格と店名まで具体的に書く。「今日の最安値はここ」のような、指す内容のない言い回しは使わない -->
+<h3>私の判定</h3>
+<div class="conclusion">
+<p>私の判定は<strong>（買い時／様子見／観測中 など）</strong>です。（最安は XX,XXX円（店名、確認日確認、送料無料）……と、理由と合わせて一人称で書く）</p>
+</div>
 
 <!-- 6. リンク -->
-<h3>商品リンク</h3>
+<h3>参考リンク</h3>
 <div class="aff-link-box">
 <span class="pr">PR</span><br>
-<a href="#" rel="nofollow sponsored noopener" target="_blank">（商品名）販売ページを見る</a>
+<a href="（楽天アフィリエイトリンク）" rel="sponsored noopener" target="_blank">（商品名）（楽天市場・店名）</a>
 <p style="margin:6px 0 0; font-size:0.86rem; color:var(--ink-soft);">※ 価格は確認した時点のものです。今の価格はリンク先で見てください。</p>
 </div>
 
-<p>（まとめ：結論をもう一度と、どんな人に向いているか）</p>
+<!-- 7. 更新履歴 -->
+<h3>更新履歴</h3>
+<ul>
+<li>（日付）：初版。（確認した価格と判定を書く）</li>
+</ul>
 
 </div>
 </article>
@@ -108,17 +109,17 @@
   <div class="side-block">
     <h3 class="side-title">家電の記録</h3>
     <ul class="side-cases">
-      <li><span class="stamp stamp-watch">観測中</span><a href="kaden-sentakuki-large.html">洗濯機（大家族）：AQUA AQW-VX14A</a></li>
-      <li><span class="stamp stamp-wait">様子見</span><a href="kaden-sentakuki-family.html">洗濯機（ファミリー）：12kg・自動投入つき2機種</a></li>
-      <li><span class="stamp stamp-buy">買い時</span><a href="kaden-sentakuki-futari.html">洗濯機（二人暮らし）：日立 BW-V80M</a></li>
-      <li><span class="stamp stamp-judged">判定済み</span><a href="kaden-sentakuki-hitori.html">洗濯機（一人暮らし）：IAW-T504</a></li>
-      <li><span class="stamp stamp-watch">観測中</span><a href="kaden-reizouko-hitori.html">冷蔵庫（一人暮らし）：ハイセンス HR-D16F ほか</a></li>
-      <li><span class="stamp stamp-watch">観測中</span><a href="kaden-reizouko-futari.html">冷蔵庫（二人暮らし）：ハイセンス HR-D295KW ほか</a></li>
-      <li><span class="stamp stamp-watch">観測中</span><a href="kaden-range-hitori.html">電子レンジ（一人暮らし）：シャープ RE-WF186 ほか</a></li>
-      <li><span class="stamp stamp-watch">観測中</span><a href="kaden-soujiki-family.html">掃除機（ファミリー）：ダイソン V8 Slim ほか</a></li>
-      <li><span class="stamp stamp-watch">観測中</span><a href="kaden-suihanki-family.html">炊飯器（ファミリー）：タイガー JPW-H100 ほか</a></li>
-      <li><span class="stamp stamp-watch">観測中</span><a href="kaden-aircon-family.html">エアコン（ファミリー）：アイリスオーヤマ IHF-2209G ほか</a></li>
-      <li><span class="stamp stamp-watch">観測中</span><a href="kaden-tv-family.html">テレビ（ファミリー）：ハイセンス 43E6N ほか</a></li>
+      <li><span class="stamp stamp-watch">観測中</span><a href="kaden-sentakuki-large.html">大家族用洗濯機のおすすめ：AQUA AQW-VX14A</a></li>
+      <li><span class="stamp stamp-wait">様子見</span><a href="kaden-sentakuki-family.html">家族用洗濯機のおすすめ：12kg・自動投入つき2機種</a></li>
+      <li><span class="stamp stamp-buy">買い時</span><a href="kaden-sentakuki-futari.html">二人用洗濯機のおすすめ：日立 BW-V80M</a></li>
+      <li><span class="stamp stamp-judged">判定済み</span><a href="kaden-sentakuki-hitori.html">一人用洗濯機のおすすめ：IAW-T504</a></li>
+      <li><span class="stamp stamp-watch">観測中</span><a href="kaden-reizouko-hitori.html">一人用冷蔵庫のおすすめ：ハイセンス HR-D16F ほか</a></li>
+      <li><span class="stamp stamp-watch">観測中</span><a href="kaden-reizouko-futari.html">二人用冷蔵庫のおすすめ：ハイセンス HR-D295KW ほか</a></li>
+      <li><span class="stamp stamp-watch">観測中</span><a href="kaden-range-hitori.html">一人用電子レンジのおすすめ：シャープ RE-WF186 ほか</a></li>
+      <li><span class="stamp stamp-watch">観測中</span><a href="kaden-soujiki-family.html">家族用掃除機のおすすめ：ダイソン V8 Slim ほか</a></li>
+      <li><span class="stamp stamp-watch">観測中</span><a href="kaden-suihanki-family.html">家族用炊飯器のおすすめ：タイガー JPW-H100 ほか</a></li>
+      <li><span class="stamp stamp-watch">観測中</span><a href="kaden-aircon-family.html">家族用エアコンのおすすめ：アイリスオーヤマ IHF-2209G ほか</a></li>
+      <li><span class="stamp stamp-watch">観測中</span><a href="kaden-tv-family.html">家族用テレビのおすすめ：ハイセンス 43E6N ほか</a></li>
     </ul>
   </div>
   <div class="side-block">
